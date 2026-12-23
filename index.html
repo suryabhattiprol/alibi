@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibi: right answer, wrong method</title>
+<meta name="description" content="See which wrong maths methods still pass your worksheet.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Alibi</h1>
+  <p>Right answer. Wrong method.</p>
+</header>
+<main>
+  <section class="headline" aria-live="polite">
+    <div id="score" class="score"></div>
+    <p id="verdict"></p>
+  </section>
+
+  <section class="desk">
+    <div class="sheet">
+      <h2>Your worksheet</h2>
+      <div id="samples" class="samples" role="group" aria-label="Sample sheets"></div>
+      <label class="sr" for="input">One question per line</label>
+      <textarea id="input" spellcheck="false" placeholder="0.45 ? 0.5&#10;52 - 37"></textarea>
+      <p id="unread" class="unread"></p>
+    </div>
+
+    <div class="board">
+      <div class="bar">
+        <h2>The line-up</h2>
+        <button id="expose" type="button">Expose it</button>
+      </div>
+      <div class="scroll"><table id="grid"></table></div>
+      <p id="found" class="found" aria-live="polite"></p>
+      <div id="detail" class="detail" hidden></div>
+    </div>
+  </section>
+</main>
+<footer>Modelled mistakes, not real pupils. Nothing leaves your browser.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
