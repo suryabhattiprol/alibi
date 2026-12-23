@@ -26,6 +26,11 @@ npm start     # http://localhost:4180
 npm test
 ```
 
+## Audit
+
+16 small activity sets from Illustrative Mathematics (CC BY 4.0): none let an asked-for wrong method through, and 12 of 15
+subtraction sets never ask for a borrow across a zero. Small sample, one publisher. See [audit/RESULTS.md](audit/RESULTS.md).
+
 ## Research it builds on
 
 - J. S. Brown and R. R. Burton, [Diagnostic models for procedural bugs in basic mathematical skills](https://doi.org/10.1207/s15516709cog0202_4), 1978 (BUGGY).

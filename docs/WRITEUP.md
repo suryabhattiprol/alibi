@@ -5,15 +5,15 @@
 ## The problem
 
 Ten out of ten looks like understanding. It may not be. A pupil who reads decimals as whole numbers believes 0.45 beats 0.5,
-because 45 beats 5. On a quiz of 21 comparisons that pupil can score 20, because on most pairs the wrong method gives the right answer.
+because 45 beats 5. On the 21-question sample quiz in Alibi, which we wrote to show the effect, that pupil scores 20, because on most pairs the wrong method gives the right answer.
 The teacher sees a good mark, and the lesson moves on.
 
-This is well documented. Steinle and Stacey tested more than 3,000 students in Grades 4 to 10 and built comparison items
-specifically to tell different kinds of decimal thinking apart. Ordinary worksheets are not written that way.
+This is well studied. Steinle and Stacey gave a Decimal Comparison Test to more than 3,000 students in Grades 4 to 10,
+with items chosen to tell different kinds of decimal thinking apart. A sheet written for practice need not do that.
 
 ## Inspiration
 
-Researchers choose questions to separate right thinking from wrong thinking. Teachers mostly choose questions to practise.
+Researchers choose questions to separate right thinking from wrong thinking.
 We wanted to know, for any sheet a teacher already has: what could a pupil get wrong in their head and still get right on paper?
 
 ## The solution
@@ -36,7 +36,16 @@ against brute force on random sheets, and the subtraction methods matched a sepa
 
 ## Evaluation
 
-AUDIT_SECTION
+We ran the engine over 16 small activity sets (84 questions) from Illustrative Mathematics K-5 (CC BY 4.0).
+**No set let an asked-for wrong method score 90% or more.** Two things did stand out:
+
+- 12 of the 15 subtraction sets never ask for a borrow across a zero, so these sets cannot show that habit. Three of the 12
+  involve no borrowing at all.
+- In the one comparison set, four of the five wrong methods miss only a single question, 0.3 against 0.30. Without it they
+  would score full marks.
+
+These are short activities, not printed worksheets, from one publisher, with one comparison set. They say nothing about how
+common blind spots are in general. Method, exclusions and hand checks are in `audit/`.
 
 ## Limits and next steps
 

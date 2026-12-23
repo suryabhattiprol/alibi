@@ -1,0 +1,821 @@
+{
+ "summary": {
+  "sets": {
+   "compare": 1,
+   "subtract": 15
+  },
+  "items": 84,
+  "compare": {
+   "wholenum": {
+    "sets": 1,
+    "blind": 0,
+    "seen": 1,
+    "untested": 0,
+    "na": 0
+   },
+   "longer": {
+    "sets": 1,
+    "blind": 0,
+    "seen": 1,
+    "untested": 0,
+    "na": 0
+   },
+   "shorter": {
+    "sets": 1,
+    "blind": 0,
+    "seen": 1,
+    "untested": 0,
+    "na": 0
+   },
+   "wholeonly": {
+    "sets": 1,
+    "blind": 0,
+    "seen": 1,
+    "untested": 0,
+    "na": 0
+   },
+   "nopoint": {
+    "sets": 1,
+    "blind": 0,
+    "seen": 1,
+    "untested": 0,
+    "na": 0
+   }
+  },
+  "subtract": {
+   "flip": {
+    "sets": 15,
+    "blind": 0,
+    "seen": 12,
+    "untested": 3,
+    "na": 0
+   },
+   "free": {
+    "sets": 15,
+    "blind": 0,
+    "seen": 12,
+    "untested": 3,
+    "na": 0
+   },
+   "stuck": {
+    "sets": 15,
+    "blind": 0,
+    "seen": 12,
+    "untested": 3,
+    "na": 0
+   },
+   "skip": {
+    "sets": 15,
+    "blind": 0,
+    "seen": 3,
+    "untested": 12,
+    "na": 0
+   },
+   "align": {
+    "sets": 15,
+    "blind": 0,
+    "seen": 0,
+    "untested": 1,
+    "na": 14
+   }
+  },
+  "noBorrowingSets": [
+   "sub-01",
+   "sub-08",
+   "sub-13"
+  ]
+ },
+ "sets": [
+  {
+   "id": "com-01",
+   "topic": "compare",
+   "items": 7,
+   "unread": 0,
+   "methods": {
+    "wholenum": {
+     "right": 6,
+     "asked": 7,
+     "status": "seen"
+    },
+    "longer": {
+     "right": 6,
+     "asked": 7,
+     "status": "seen"
+    },
+    "shorter": {
+     "right": 6,
+     "asked": 7,
+     "status": "seen"
+    },
+    "wholeonly": {
+     "right": 2,
+     "asked": 7,
+     "status": "seen"
+    },
+    "nopoint": {
+     "right": 6,
+     "asked": 7,
+     "status": "seen"
+    }
+   }
+  },
+  {
+   "id": "sub-01",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "free": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "stuck": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 0
+  },
+  {
+   "id": "sub-02",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 4
+  },
+  {
+   "id": "sub-03",
+   "topic": "subtract",
+   "items": 5,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 5,
+     "asked": 5,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 5
+  },
+  {
+   "id": "sub-04",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 4
+  },
+  {
+   "id": "sub-05",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 2
+  },
+  {
+   "id": "sub-06",
+   "topic": "subtract",
+   "items": 5,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 5,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 3,
+     "asked": 5,
+     "status": "seen"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 5
+  },
+  {
+   "id": "sub-07",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 1,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 1,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 1,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 3
+  },
+  {
+   "id": "sub-08",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "free": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "stuck": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 0
+  },
+  {
+   "id": "sub-09",
+   "topic": "subtract",
+   "items": 6,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "free": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 6,
+     "asked": 6,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 4
+  },
+  {
+   "id": "sub-10",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 4
+  },
+  {
+   "id": "sub-11",
+   "topic": "subtract",
+   "items": 15,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 5,
+     "asked": 15,
+     "status": "seen"
+    },
+    "free": {
+     "right": 5,
+     "asked": 15,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 5,
+     "asked": 15,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 15,
+     "asked": 15,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 10
+  },
+  {
+   "id": "sub-12",
+   "topic": "subtract",
+   "items": 6,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "free": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 2,
+     "asked": 6,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 6,
+     "status": "seen"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 4
+  },
+  {
+   "id": "sub-13",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "free": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "stuck": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 0
+  },
+  {
+   "id": "sub-14",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 2,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 0,
+     "asked": 0,
+     "status": "na"
+    }
+   },
+   "borrowingItems": 2
+  },
+  {
+   "id": "sub-15",
+   "topic": "subtract",
+   "items": 4,
+   "unread": 0,
+   "methods": {
+    "flip": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "free": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "stuck": {
+     "right": 0,
+     "asked": 4,
+     "status": "seen"
+    },
+    "skip": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    },
+    "align": {
+     "right": 4,
+     "asked": 4,
+     "status": "untested"
+    }
+   },
+   "borrowingItems": 4
+  }
+ ],
+ "beyondCap_notInHeadline": {
+  "summary": {
+   "sets": {
+    "compare": 0,
+    "subtract": 3
+   },
+   "items": 12,
+   "compare": {
+    "wholenum": {
+     "sets": 0,
+     "blind": 0,
+     "seen": 0,
+     "untested": 0,
+     "na": 0
+    },
+    "longer": {
+     "sets": 0,
+     "blind": 0,
+     "seen": 0,
+     "untested": 0,
+     "na": 0
+    },
+    "shorter": {
+     "sets": 0,
+     "blind": 0,
+     "seen": 0,
+     "untested": 0,
+     "na": 0
+    },
+    "wholeonly": {
+     "sets": 0,
+     "blind": 0,
+     "seen": 0,
+     "untested": 0,
+     "na": 0
+    },
+    "nopoint": {
+     "sets": 0,
+     "blind": 0,
+     "seen": 0,
+     "untested": 0,
+     "na": 0
+    }
+   },
+   "subtract": {
+    "flip": {
+     "sets": 3,
+     "blind": 0,
+     "seen": 3,
+     "untested": 0,
+     "na": 0
+    },
+    "free": {
+     "sets": 3,
+     "blind": 0,
+     "seen": 3,
+     "untested": 0,
+     "na": 0
+    },
+    "stuck": {
+     "sets": 3,
+     "blind": 0,
+     "seen": 3,
+     "untested": 0,
+     "na": 0
+    },
+    "skip": {
+     "sets": 3,
+     "blind": 0,
+     "seen": 1,
+     "untested": 2,
+     "na": 0
+    },
+    "align": {
+     "sets": 3,
+     "blind": 0,
+     "seen": 2,
+     "untested": 1,
+     "na": 0
+    }
+   },
+   "noBorrowingSets": []
+  },
+  "sets": [
+   {
+    "id": "extra-01",
+    "topic": "subtract",
+    "items": 4,
+    "unread": 0,
+    "methods": {
+     "flip": {
+      "right": 1,
+      "asked": 4,
+      "status": "seen"
+     },
+     "free": {
+      "right": 1,
+      "asked": 4,
+      "status": "seen"
+     },
+     "stuck": {
+      "right": 1,
+      "asked": 4,
+      "status": "seen"
+     },
+     "skip": {
+      "right": 4,
+      "asked": 4,
+      "status": "untested"
+     },
+     "align": {
+      "right": 4,
+      "asked": 4,
+      "status": "untested"
+     }
+    },
+    "borrowingItems": 3
+   },
+   {
+    "id": "extra-02",
+    "topic": "subtract",
+    "items": 4,
+    "unread": 0,
+    "methods": {
+     "flip": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "free": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "stuck": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "skip": {
+      "right": 2,
+      "asked": 4,
+      "status": "seen"
+     },
+     "align": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     }
+    },
+    "borrowingItems": 4
+   },
+   {
+    "id": "extra-03",
+    "topic": "subtract",
+    "items": 4,
+    "unread": 0,
+    "methods": {
+     "flip": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "free": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "stuck": {
+      "right": 0,
+      "asked": 4,
+      "status": "seen"
+     },
+     "skip": {
+      "right": 4,
+      "asked": 4,
+      "status": "untested"
+     },
+     "align": {
+      "right": 1,
+      "asked": 4,
+      "status": "seen"
+     }
+    },
+    "borrowingItems": 4
+   }
+  ]
+ }
+}

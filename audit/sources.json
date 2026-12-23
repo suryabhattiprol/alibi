@@ -1,0 +1,190 @@
+{
+ "selection": {
+  "compare": {
+   "blocks_examined": 79,
+   "qualifying": 1,
+   "over_cap": 0,
+   "blocks_with_1_to_3_items": 0,
+   "excluded": {
+    "worked-example lines removed by hand check": 0,
+    "blocks asking to order a list of numbers": 7,
+    "fraction": 7,
+    "statement with the symbol printed (true or false, or worked)": 15,
+    "fill in a number between two others": 5
+   }
+  },
+  "subtract": {
+   "blocks_examined": 168,
+   "qualifying": 18,
+   "over_cap": 3,
+   "blocks_with_1_to_3_items": 27,
+   "excluded": {
+    "worked-example lines removed by hand check": 3,
+    "expression inside a sentence or story": 85,
+    "worked equation (answer already printed)": 30
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "com-01",
+   "topic": "compare",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-4/unit-4/lesson-3/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 4 Unit 4, Lesson 3, Activity 2: Decimals Compared",
+   "item_list": "cache/items.json#com-01",
+   "lines": 7
+  },
+  {
+   "id": "sub-01",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-7/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 7, Warm-up: Number Talk: Subtract Two-Digit Numbers",
+   "item_list": "cache/items.json#sub-01",
+   "lines": 4
+  },
+  {
+   "id": "sub-02",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-8/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 8, Warm-up: Number Talk: Subtraction Strategies",
+   "item_list": "cache/items.json#sub-02",
+   "lines": 4
+  },
+  {
+   "id": "sub-03",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-9/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 9, Activity 2: Try the Algorithm",
+   "item_list": "cache/items.json#sub-03",
+   "lines": 5
+  },
+  {
+   "id": "sub-04",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-10/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 10, Activity 2: Try Clare\u2019s Algorithm",
+   "item_list": "cache/items.json#sub-04",
+   "lines": 4
+  },
+  {
+   "id": "sub-05",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-11/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 11, Warm-up: Number Talk: Subtract within 1,000",
+   "item_list": "cache/items.json#sub-05",
+   "lines": 4
+  },
+  {
+   "id": "sub-06",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-3/unit-3/lesson-12/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 3 Unit 3, Lesson 12, Activity 1: How Would You Subtract?",
+   "item_list": "cache/items.json#sub-06",
+   "lines": 5
+  },
+  {
+   "id": "sub-07",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-1/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 1, Warm-up: Number Talk: Count Back",
+   "item_list": "cache/items.json#sub-07",
+   "lines": 4
+  },
+  {
+   "id": "sub-08",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-4/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 4, Warm-up: Number Talk: Count Back by Place",
+   "item_list": "cache/items.json#sub-08",
+   "lines": 4
+  },
+  {
+   "id": "sub-09",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-12/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 12, Activity 2: Decompose with Base-ten Blocks",
+   "item_list": "cache/items.json#sub-09",
+   "lines": 6
+  },
+  {
+   "id": "sub-10",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-13/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 13, Activity 2: Decompose a Ten or Hundred",
+   "item_list": "cache/items.json#sub-10",
+   "lines": 4
+  },
+  {
+   "id": "sub-11",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-14/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 14, Activity 2: Sort and Subtract",
+   "item_list": "cache/items.json#sub-11",
+   "lines": 15
+  },
+  {
+   "id": "sub-12",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-7/lesson-16/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 7, Lesson 16, Activity 2: Find It Your Way",
+   "item_list": "cache/items.json#sub-12",
+   "lines": 6
+  },
+  {
+   "id": "sub-13",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-2/lesson-4/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 2, Lesson 4, Warm-up: Number Talk: Subtract 2 Digits",
+   "item_list": "cache/items.json#sub-13",
+   "lines": 4
+  },
+  {
+   "id": "sub-14",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-2/unit-2/lesson-5/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 2 Unit 2, Lesson 5, Warm-up: Number Talk: Subtract a Little More",
+   "item_list": "cache/items.json#sub-14",
+   "lines": 4
+  },
+  {
+   "id": "sub-15",
+   "topic": "subtract",
+   "source": "Illustrative Mathematics IM K-5 Math (2021), Kendall Hunt",
+   "url": "https://im.kendallhunt.com/k5/teachers/grade-5/unit-5/lesson-15/lesson.html",
+   "licence": "CC BY 4.0",
+   "location": "Grade 5 Unit 5, Lesson 15, Warm-up: Number Talk: One and Five Tenths",
+   "item_list": "cache/items.json#sub-15",
+   "lines": 4
+  }
+ ]
+}
