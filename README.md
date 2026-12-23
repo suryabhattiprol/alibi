@@ -1,0 +1,46 @@
+# Alibi
+
+**Right answer. Wrong method.**
+
+A pupil who believes 0.45 is bigger than 0.5, because 45 is bigger than 5, can score 20 out of 21 on a decimals quiz.
+Alibi shows which wrong methods your worksheet lets through, and the fewest questions that would catch them.
+
+## Use it
+
+Paste one question per line (`0.45 ? 0.5` or `402 - 128`). The line-up shows every wrong method against every question.
+**Expose it** adds the fewest questions, from Alibi's pool, that each method that got through gets wrong.
+
+## How it works
+
+- Ten wrong methods, each a small function: five for comparing decimals, five for subtraction.
+- **Got away:** the sheet asks for the skill, and the wrong method still scores 90% or more.
+- **Never asked:** no question needs that skill. A sheet with no borrowing is not a fault.
+- **Caught:** the method gets the sheet, or an added question, visibly wrong. One miss can also be a slip, so check by asking the pupil.
+- "Fewest" is the exact minimum within Alibi's pool of candidate questions, not all possible questions.
+- No AI, no server, no account. Nothing you paste leaves the browser.
+
+## Run it
+
+```
+npm start     # http://localhost:4180
+npm test
+```
+
+## Research it builds on
+
+- J. S. Brown and R. R. Burton, [Diagnostic models for procedural bugs in basic mathematical skills](https://doi.org/10.1207/s15516709cog0202_4), 1978 (BUGGY).
+- V. Steinle and K. Stacey, [Further evidence of conceptual difficulties with decimal notation](https://merga.net.au/wp-content/uploads/DOCS/common/Uploaded%20files/Annual%20Conference%20Proceedings/2002%20Annual%20Conference%20Proceedings/RP_Steinle_Stacey_2002.pdf), 2002. Their Decimal Comparison Test uses carefully chosen items to diagnose thinking.
+- Vermeulen and others, [on which subtraction items reveal borrowing errors](https://doi.org/10.3389/feduc.2020.537531), 2020.
+- [MalruleLib](https://arxiv.org/abs/2601.03217), 2026: a library of executable misconceptions.
+
+None of the ideas of modelling wrong methods or designing diagnostic questions is new. What we did not find is a tool
+that takes a teacher's existing worksheet and shows what it cannot tell apart.
+
+## Limits
+
+- No teacher or pupil has tried it.
+- The wrong methods are modelled, not observed. Real pupils mix methods and slip.
+- Practice sheets are not always meant to diagnose.
+- Decimal comparison and subtraction only.
+
+Built with an AI coding agent. MIT licence.
