@@ -21,7 +21,8 @@ We wanted to know, for any sheet a teacher already has: what could a pupil get w
 Paste the questions. Alibi runs ten wrong methods over them and lays the results out as a line-up: one row per method,
 one column per question. Methods that slip through are stamped "Got away". Press **Expose it** and Alibi finds the fewest
 questions that catch them. For the sample decimals quiz, five methods get through and two added questions catch all five:
-0.3 against 0.30, and 0.3 against 0.25.
+0.3 against 0.30, and 0.3 against 0.25. They are a short check to mark on its own: mixed into the total score, one miss
+still looks like 95%.
 
 ## How we built it
 

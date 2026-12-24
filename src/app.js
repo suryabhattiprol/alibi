@@ -19,20 +19,23 @@ const mark = (cell, extra) => {
   return td;
 };
 
-function headline(rows) {
+function headline(rows, problems) {
   const slipped = rows.filter((r) => r.status === 'blind'); // METHODS order, most documented first
   const open = rows.filter((r) => r.status === 'untested');
   const exposed = added.length && (slipped.length || open.length);
   const worst = slipped[0];
   const verdict = $('verdict');
   verdict.replaceChildren();
-  if (!rows.length) {
+  if (!rows.length && problems) {
+    $('score').textContent = '?';
+    verdict.textContent = 'Alibi checks decimal comparisons and subtraction. None here yet.';
+  } else if (!rows.length) {
     $('score').textContent = '?';
     verdict.textContent = 'Type a question to start the line-up.';
   } else if (worst) {
     $('score').textContent = `${worst.right}/${worst.asked}`;
     verdict.append('That is the score of a pupil who believes: ', el('mark', { textContent: worst.method.says }));
-    if (exposed) verdict.append(` The added question${added.length > 1 ? 's' : ''} would catch them.`);
+    if (exposed) verdict.append(' The added check shows what that score hides.');
   } else if (open.length) {
     $('score').textContent = `${open.length}`;
     verdict.textContent = `mistake${open.length > 1 ? 's' : ''} this sheet never asks about.`;
@@ -93,9 +96,11 @@ function render(fresh = false) {
   found.replaceChildren();
   if (added.length) {
     const n = added.length;
-    found.append(`Add ${n === 1 ? 'this question' : `these ${n} questions`}: `, ...added.map((p) => el('code', { textContent: write(p) })));
+    found.append(`Set ${n === 1 ? 'this question' : `these ${n} questions`} and mark ${n === 1 ? 'it' : 'them'} apart from the score: `,
+      ...added.map((p) => el('code', { textContent: write(p) })),
+      el('small', { textContent: ' One miss here is the signal. Averaged into the total, it vanishes.' }));
   }
-  headline(rows);
+  headline(rows, problems.length);
   detail(rows, problems);
 }
 

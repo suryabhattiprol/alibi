@@ -8,7 +8,8 @@ Alibi shows which wrong methods your worksheet lets through, and the fewest ques
 ## Use it
 
 Paste one question per line (`0.45 ? 0.5` or `402 - 128`). The line-up shows every wrong method against every question.
-**Expose it** adds the fewest questions, from Alibi's pool, that each method that got through gets wrong.
+**Expose it** finds the fewest questions, from Alibi's pool, that each method that got through gets wrong. Mark them apart
+from the worksheet's score: one miss there is the signal, but typed into a long sheet it still averages out above 90%.
 
 ## How it works
 

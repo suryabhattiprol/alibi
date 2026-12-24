@@ -98,14 +98,14 @@ export const METHODS = [
 ];
 
 const NUM = String.raw`(\d{1,9}(?:\.\d{1,6})?|\.\d{1,6})`;
-const SUB = new RegExp(`^${NUM}\\s*[-−–]\\s*${NUM}\\s*(?:=\\s*[?_]*)?$`);
-const CMP = new RegExp(`^${NUM}(?:\\s*(?:[?<>=○◯□,]|_+|vs\\.?|or|and)\\s*|\\s+)${NUM}$`, 'i');
+const SUB = new RegExp(`^${NUM}\\s*[-−–\\u2014]\\s*${NUM}\\s*(?:=\\s*[?_]*)?$`);
+const CMP = new RegExp(`^${NUM}(?:\\s*(?:[?<>=○◯□☐,]|_+|vs\\.?|or|and)\\s*|\\s+)${NUM}\\s*\\??$`, 'i');
 const tidy = (n) => (n.startsWith('.') ? `0${n}` : n).replace(/^0+(?=\d)/, '');
 
 export function parse(text) {
   const problems = [], unread = [];
   for (const raw of String(text).split('\n')) {
-    const line = raw.trim().replace(/^(?:\d{1,3}\)|\d{1,3}\.(?=\s)|[a-z][.)](?=\s))\s*/i, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+    const line = raw.trim().replace(/^(?:\(\w{1,3}\)|q\s?\d{1,3}[.):]|\d{1,3}\)|\d{1,3}\.(?=\s)|[a-z][.)](?=\s))\s*/i, '').replace(/(?<![\d.,])([1-9]\d{0,2}),(?=\d{3}(?![\d,]))/g, '$1');
     if (!line) continue;
     let m = line.match(SUB);
     if (m) {

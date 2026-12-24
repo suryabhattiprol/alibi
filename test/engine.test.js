@@ -31,6 +31,12 @@ test('parser reads common forms and never drops a line silently', () => {
   assert.deepEqual(unread, ['what is this', '3 - 9']);
 });
 
+test('common worksheet formats are read, decimal commas are not misread', () => {
+  const { problems, unread } = parse('(1) 52 - 37\n(a) 0.45 ? 0.5\nQ1. 52 \u2014 37\n0.45 \u2610 0.5\n0.45 or 0.5?\n0,125 - 0,050');
+  assert.deepEqual(problems.map(write), ['52 - 37', '0.45 ? 0.5', '52 - 37', '0.45 ? 0.5', '0.45 ? 0.5']);
+  assert.deepEqual(unread, ['0,125 - 0,050']);
+});
+
 test('the sample quiz scores 20/21 for a student who reads decimals as whole numbers', () => {
   const g = grade(sheet('Decimals, Friday quiz')).find((x) => x.method.id === 'wholenum');
   assert.equal(`${g.right}/${g.asked}`, '20/21');
