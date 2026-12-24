@@ -28,7 +28,7 @@ still looks like 95%.
 
 Plain JavaScript, no server and no AI model. Each wrong method is a small function on digit strings, so 0.30 keeps its zero.
 The search tries one question, then two, and so on, so its answer is the minimum within its pool. Tests check the search
-against brute force on random sheets, and the subtraction methods matched a separate Python version on 3,000 random sums.
+against brute force on random sheets, and four of the five subtraction methods matched a separate Python version on 3,000 random whole-number sums.
 
 ## Challenges
 

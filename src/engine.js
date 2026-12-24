@@ -136,6 +136,9 @@ function asksFor(method, problems) {
   const subs = problems.filter((p) => p.type === 'subtract');
   if (method.id === 'skip') return subs.some((p) => borrowsFromZero(p.a, p.b));
   if (method.borrowing) return subs.some((p) => needsBorrow(p.a, p.b));
+  const sameFront = problems.filter((p) => p.type === 'compare' && whole(p.a) === whole(p.b));
+  if (method.id === 'longer' || method.id === 'shorter') return sameFront.some((p) => places(p.a) !== places(p.b));
+  if (method.id === 'wholeonly') return sameFront.length > 0;
   if (method.id === 'align') return subs.some((p) => places(p.a) !== places(p.b));
   return true;
 }

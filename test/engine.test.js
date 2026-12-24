@@ -49,6 +49,11 @@ test('two added questions expose all five comparison methods', () => {
   assert.equal(out.missed.length, 0);
 });
 
+test('length habits are never asked when every pair has the same length', () => {
+  const g = grade(sheet('Decimals, same length'));
+  for (const id of ['longer', 'shorter']) assert.equal(g.find((x) => x.method.id === id).status, 'untested');
+});
+
 test('a good sheet has no blind spots', () => {
   assert.equal(grade(sheet('Built to catch')).filter((g) => g.status === 'blind').length, 0);
 });
