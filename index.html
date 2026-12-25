@@ -10,27 +10,50 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Alibi</a>
-  <p>Your files stay on this computer</p>
+  <a class="brand" href="./">Alibi<span aria-hidden="true">?</span></a>
+  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Your files never leave this computer</p>
 </header>
 
 <main id="home" class="home">
-  <h1>Check a worksheet before you hand it out</h1>
-  <p class="lead">A pupil can get a good score using the wrong method. Upload your sheet to see which mistakes it would miss, and fix it.</p>
+  <section class="intro">
+    <h1>Full marks can still be <em>wrong</em></h1>
+    <p class="lead">Pupils can follow a broken method and still score well. Alibi checks your maths worksheet for that before you hand it out.</p>
 
-  <label id="drop" class="drop">
-    <input id="file" type="file" accept=".pdf,.docx,.txt,.csv">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-    <strong>Choose a worksheet or drop it here</strong>
-    <span>PDF, Word or text. Decimal comparison and subtraction.</span>
-  </label>
-  <p id="problem" class="problem" role="alert"></p>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept=".pdf,.docx,.txt,.csv">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v4h16v-4"/></svg></span>
+      <span><strong>Upload your worksheet</strong><small>Drop a PDF, Word or text file here</small></span>
+    </label>
+    <p id="problem" class="problem" role="alert"></p>
 
-  <div class="other">
-    <button id="typed" class="btn" type="button">Type or paste questions</button>
-    <span>or open an example:</span>
-    <span id="samples" class="examples"></span>
-  </div>
+    <div class="other">
+      <button id="typed" class="btn" type="button">Type it instead</button>
+      <span>or try</span>
+      <span id="samples" class="examples"></span>
+    </div>
+  </section>
+
+  <figure class="exhibit">
+    <div class="quiz">
+      <p class="quiz-title">Decimals quiz</p>
+      <ul>
+        <li><span>3.5 <b>&gt;</b> 2.8</span><i>&#10003;</i></li>
+        <li><span>7.1 <b>&lt;</b> 9.4</span><i>&#10003;</i></li>
+        <li><span>6.25 <b>&gt;</b> 4.75</span><i>&#10003;</i></li>
+        <li><span>12.4 <b>&gt;</b> 11.9</span><i>&#10003;</i></li>
+        <li class="miss"><span>4.45 <b>&gt;</b> 4.5</span><i>&#10007;</i></li>
+      </ul>
+      <p class="stamp">20/21</p>
+    </div>
+    <figcaption>This pupil thinks <mark>4.45 beats 4.5 because 45 beats 5</mark>. Only one question out of 21 notices.</figcaption>
+  </figure>
+
+  <ol class="steps">
+    <li><b>Upload</b><span>Alibi reads the questions on your sheet.</span></li>
+    <li><b>See what slips through</b><span>The mistakes your questions would not catch.</span></li>
+    <li><b>Print the fix</b><span>Extra questions and an answer key.</span></li>
+  </ol>
+  <p class="scope">Works with decimal comparison and subtraction.</p>
 </main>
 
 <main id="work" class="work" hidden>
