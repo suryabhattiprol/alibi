@@ -2,6 +2,9 @@
 
 **Track:** App/Software Development
 
+**Live:** https://suryabhattiprol.github.io/alibi/
+**Code:** https://github.com/suryabhattiprol/alibi
+
 ## The problem
 
 Ten out of ten looks like understanding. It may not be. A pupil who reads decimals as whole numbers believes 0.45 beats 0.5,

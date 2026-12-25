@@ -2,6 +2,8 @@
 
 **Right answer. Wrong method.**
 
+Try it: https://suryabhattiprol.github.io/alibi/
+
 A pupil who believes 0.45 is bigger than 0.5, because 45 is bigger than 5, can score 20 out of 21 on a decimals quiz.
 Alibi shows which wrong methods your worksheet lets through, and the fewest questions that would catch them.
 
