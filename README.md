@@ -9,15 +9,18 @@ Alibi shows which wrong methods your worksheet lets through, and the fewest ques
 
 ## Use it
 
-Paste one question per line (`0.45 ? 0.5` or `402 - 128`). The line-up shows every wrong method against every question.
-**Expose it** finds the fewest questions, from Alibi's pool, that each method that got through gets wrong. Mark them apart
-from the worksheet's score: one miss there is the signal, but typed into a long sheet it still averages out above 90%.
+1. Upload a worksheet (PDF, Word `.docx` or text), or type the questions. Check what was read.
+2. **What it misses** lists the mistakes a pupil could make and still score well, and the extra question that catches each.
+3. **Improved worksheet** prints your sheet with those questions, plus an answer key.
+4. **Check a pupil's answers** takes what one pupil wrote and suggests which wrong method explains it.
+
+Scanned pages and photos are not read.
 
 ## How it works
 
 - Ten wrong methods, each a small function: five for comparing decimals, five for subtraction.
-- **Got away:** the sheet asks for the skill, and the wrong method still scores 90% or more.
-- **Never asked:** no question needs that skill. A sheet with no borrowing is not a fault.
+- **Would be missed:** the sheet asks for the skill, and the wrong method still scores 90% or more.
+- **Never tested:** no question needs that skill. A sheet with no borrowing is not a fault.
 - **Caught:** the method gets the sheet, or an added question, visibly wrong. One miss can also be a slip, so check by asking the pupil.
 - "Fewest" is the exact minimum within Alibi's pool of candidate questions, not all possible questions.
 - No AI, no server, no account. Nothing you paste leaves the browser.
@@ -51,4 +54,4 @@ that takes a teacher's existing worksheet and shows what it cannot tell apart.
 - Practice sheets are not always meant to diagnose.
 - Decimal comparison and subtraction only.
 
-Built with an AI coding agent. MIT licence.
+PDF reading uses [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0, in `vendor/`). Built with an AI coding agent. MIT licence.

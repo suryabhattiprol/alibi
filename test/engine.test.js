@@ -38,24 +38,24 @@ test('common worksheet formats are read, decimal commas are not misread', () => 
 });
 
 test('the sample quiz scores 20/21 for a student who reads decimals as whole numbers', () => {
-  const g = grade(sheet('Decimals, Friday quiz')).find((x) => x.method.id === 'wholenum');
+  const g = grade(sheet('Decimals quiz')).find((x) => x.method.id === 'wholenum');
   assert.equal(`${g.right}/${g.asked}`, '20/21');
 });
 
 test('two added questions expose all five comparison methods', () => {
-  const out = expose(sheet('Decimals, Friday quiz'));
+  const out = expose(sheet('Decimals quiz'));
   assert.equal(out.targets.length, 5);
   assert.equal(out.questions.length, 2);
   assert.equal(out.missed.length, 0);
 });
 
 test('length habits are never asked when every pair has the same length', () => {
-  const g = grade(sheet('Decimals, same length'));
+  const g = grade(sheet('Hundredths practice'));
   for (const id of ['longer', 'shorter']) assert.equal(g.find((x) => x.method.id === id).status, 'untested');
 });
 
 test('a good sheet has no blind spots', () => {
-  assert.equal(grade(sheet('Built to catch')).filter((g) => g.status === 'blind').length, 0);
+  assert.equal(grade(parse('0.45 ? 0.5\n0.3 ? 0.30\n2.7 ? 2.65\n0.8 ? 0.75\n1.05 ? 1.5\n4.2 ? 4.19').problems).filter((g) => g.status === 'blind').length, 0);
 });
 
 test('a sheet with no borrowing is untested, not blind', () => {

@@ -208,3 +208,27 @@ export function expose(problems) {
   }
   return { questions, targets, missed: targets.filter((_, i) => !(reachable & (1 << i))) };
 }
+
+// Which wrong method best explains what one pupil wrote? answers[i] belongs to problems[i]; blank means skipped.
+export function diagnose(problems, answers) {
+  const given = problems.map((p, i) => {
+    const text = String(answers[i] ?? '').trim();
+    if (!text) return null;
+    return { p, text, right: sameGiven(p.type, text, truth(p)) };
+  });
+  const wrong = given.filter((g) => g && !g.right).length;
+  const marked = given.filter(Boolean).length;
+  const matches = METHODS.map((method) => {
+    let explains = 0, against = 0;
+    for (const g of given) {
+      const predicted = g && answer(method, g.p);
+      if (!predicted || predicted.right) continue;
+      if (!g.right && sameGiven(g.p.type, predicted.given, g.text)) explains++;
+      else against++;
+    }
+    return { method, explains, against };
+  }).filter((m) => m.explains > 0 && m.explains >= m.against)
+    .sort((a, b) => b.explains - b.against - (a.explains - a.against));
+  return { marked, wrong, matches };
+}
+const sameGiven = (type, x, y) => (type === 'compare' ? x === y : /^-?\d*\.?\d+$/.test(x) && trueCompare(x.replace(/^\./, '0.'), y) === '=');

@@ -1,131 +1,235 @@
-import { parse, grade, expose, answer, write } from './engine.js';
+import { parse, grade, expose, answer, truth, write, diagnose } from './engine.js';
+import { readWorksheet } from './extract.js';
 import { SAMPLES } from './samples.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
+  node.append(...children.filter((c) => c !== null && c !== undefined));
   return node;
 };
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const MAX = 60;
-const STAMPS = { blind: 'Got away', seen: 'Caught', untested: 'Never asked' };
-let added = [];
-let picked = null;
+const state = { problems: [], rows: [], extra: [], answers: [], tab: 'gaps', includeExtra: true };
 
-const mark = (cell, extra) => {
-  if (!cell) return el('td', { className: `mark ${extra}`, textContent: '·', title: 'does not apply' });
-  const td = el('td', { className: `mark ${cell.right ? 'yes' : 'no'} ${extra}` }, cell.right ? '✓' : '✗');
-  td.setAttribute('aria-label', cell.right ? 'right answer' : 'wrong answer');
-  return td;
-};
+// ---------- getting a worksheet in ----------
+function open(title, text) {
+  $('home').hidden = true;
+  $('work').hidden = false;
+  $('title').value = title;
+  $('input').value = text;
+  state.answers = [];
+  show('gaps');
+  update();
+  scrollTo(0, 0);
+}
 
-function headline(rows, problems) {
-  const slipped = rows.filter((r) => r.status === 'blind'); // METHODS order, most documented first
-  const open = rows.filter((r) => r.status === 'untested');
-  const exposed = added.length && (slipped.length || open.length);
-  const worst = slipped[0];
-  const verdict = $('verdict');
-  verdict.replaceChildren();
-  if (!rows.length && problems) {
-    $('score').textContent = '?';
-    verdict.textContent = 'Alibi checks decimal comparisons and subtraction. None here yet.';
-  } else if (!rows.length) {
-    $('score').textContent = '?';
-    verdict.textContent = 'Type a question to start the line-up.';
-  } else if (worst) {
-    $('score').textContent = `${worst.right}/${worst.asked}`;
-    verdict.append('That is the score of a pupil who believes: ', el('mark', { textContent: worst.method.says }));
-    if (exposed) verdict.append(' The added check shows what that score hides.');
-  } else if (open.length) {
-    $('score').textContent = `${open.length}`;
-    verdict.textContent = `mistake${open.length > 1 ? 's' : ''} this sheet never asks about.`;
-  } else {
-    $('score').textContent = '0';
-    verdict.textContent = 'of our modelled mistakes get through this sheet.';
+async function take(file) {
+  if (!file) return;
+  $('problem').textContent = '';
+  try {
+    if (file.size > 15e6) throw new Error('That file is over 15 MB. Save just the worksheet pages and try again.');
+    const lines = await readWorksheet(file);
+    if (!lines.length) throw new Error('No decimal comparisons or subtractions were found in that file. You can type or paste them instead.');
+    open(file.name.replace(/\.\w+$/, ''), lines.join('\n'));
+  } catch (error) {
+    console.error(error);
+    $('problem').textContent = error.name === 'Error' ? error.message : 'That file could not be opened. Try saving it again, or paste the questions.';
   }
+  $('file').value = '';
 }
 
-function detail(rows, problems) {
-  const box = $('detail');
-  const row = rows.find((r) => r.method.id === picked);
-  box.hidden = !row;
-  if (!row) return;
-  const items = [...problems, ...added].map((p) => [p, answer(row.method, p)]).filter(([, a]) => a);
-  box.replaceChildren(
-    el('h2', { textContent: row.method.name }),
-    el('p', { textContent: `${row.method.says} Here is what that pupil writes.` }),
-    el('ul', { className: 'work' }, ...items.map(([p, a]) => el('li', { className: a.right ? '' : 'wrong' },
-      p.type === 'compare' ? `${p.a} ` : `${p.a} - ${p.b} = `,
-      el('em', { textContent: a.given }),
-      p.type === 'compare' ? ` ${p.b}` : '',
-      el('span', { className: 'sr', textContent: a.right ? ' right' : ' wrong' })))),
-  );
-}
-
-function render(fresh = false) {
-  const { problems: all, unread } = parse($('input').value);
-  const problems = all.slice(0, MAX);
-  const rows = grade(problems).filter((r) => r.status !== 'na');
-  const notes = [];
-  if (unread.length) notes.push(`Could not read: ${unread.slice(0, 3).join(' | ')}${unread.length > 3 ? ` (+${unread.length - 3})` : ''}`);
-  if (all.length > MAX) notes.push(`Only the first ${MAX} questions are checked.`);
-  $('unread').textContent = notes.join(' ');
-
-  const heading = (p, extra) => el('th', { scope: 'col', className: `q ${extra}` }, el('span', { textContent: write(p) }));
-  const gap = (i) => (i ? 'added' : 'added gap');
-  const head = el('tr', {}, el('th', { scope: 'col' }, el('span', { className: 'sr', textContent: 'Wrong method' })),
-    ...problems.map((p) => heading(p, '')), el('th', { scope: 'col', textContent: 'Score' }),
-    ...added.map((p, i) => heading(p, gap(i))), el('th', { scope: 'col', textContent: '' }));
-  const body = rows.map((r) => {
-    const extra = added.map((p) => answer(r.method, p));
-    const now = extra.some((c) => c && !c.right) ? 'seen' : r.status;
-    const pick = el('button', { type: 'button', textContent: r.method.name });
-    pick.onclick = () => { picked = picked === r.method.id ? null : r.method.id; render(); };
-    const tr = el('tr', {}, el('th', { scope: 'row' }, pick), ...r.cells.map((c) => mark(c, '')),
-      el('td', { className: 'tally', textContent: `${r.right}/${r.asked}` }),
-      ...extra.map((c, i) => mark(c, `${gap(i)}${fresh ? ' new' : ''}`)),
-      el('td', {}, el('span', { className: `stamp ${now}`, textContent: STAMPS[now] })));
-    tr.setAttribute('aria-selected', String(picked === r.method.id));
-    return tr;
+$('file').onchange = (e) => take(e.target.files[0]);
+for (const type of ['dragover', 'dragleave', 'drop']) {
+  document.addEventListener(type, (e) => {
+    e.preventDefault();
+    $('drop').classList.toggle('over', type === 'dragover');
+    if (type === 'drop' && !$('home').hidden) take(e.dataTransfer.files[0]);
   });
-  $('grid').replaceChildren(el('thead', {}, head), el('tbody', {}, ...body));
-
-  const open = rows.filter((r) => r.status === 'blind' || r.status === 'untested');
-  $('expose').disabled = !open.length || added.length > 0;
-  const found = $('found');
-  found.replaceChildren();
-  if (added.length) {
-    const n = added.length;
-    found.append(`Set ${n === 1 ? 'this question' : `these ${n} questions`} and mark ${n === 1 ? 'it' : 'them'} apart from the score: `,
-      ...added.map((p) => el('code', { textContent: write(p) })),
-      el('small', { textContent: ' One miss here is the signal. Averaged into the total, it vanishes.' }));
-  }
-  headline(rows, problems.length);
-  detail(rows, problems);
 }
-
-function load(name) {
-  $('input').value = SAMPLES[name].join('\n');
-  added = [];
-  picked = null;
-  for (const b of $('samples').children) b.setAttribute('aria-pressed', String(b.textContent === name));
-  render();
-}
-
+$('typed').onclick = () => { open('My worksheet', ''); $('input').focus(); };
+$('again').onclick = () => { $('work').hidden = true; $('home').hidden = false; scrollTo(0, 0); };
 for (const name of Object.keys(SAMPLES)) {
-  const b = el('button', { type: 'button', textContent: name });
-  b.onclick = () => load(name);
+  const b = el('button', { type: 'button', className: 'link', textContent: name });
+  b.onclick = () => open(name, SAMPLES[name].join('\n'));
   $('samples').append(b);
 }
-$('input').oninput = () => {
-  added = [];
-  for (const b of $('samples').children) b.setAttribute('aria-pressed', 'false');
-  render();
-};
-$('expose').onclick = () => {
-  const { questions, missed } = expose(parse($('input').value).problems.slice(0, MAX));
-  added = questions;
-  render(true);
-  if (missed.length) $('found').append(` No question of ours catches: ${missed.map((m) => m.name).join(', ')}.`);
-};
-load(Object.keys(SAMPLES)[0]);
+$('input').oninput = () => { state.answers = []; update(); };
+
+// ---------- analysis ----------
+function update() {
+  const { problems: all, unread } = parse($('input').value);
+  state.problems = all.slice(0, MAX);
+  state.rows = grade(state.problems).filter((r) => r.status !== 'na');
+  state.extra = expose(state.problems).questions;
+  const notes = [];
+  if (unread.length) notes.push(`Not understood: ${unread.slice(0, 3).join(' | ')}${unread.length > 3 ? ` and ${unread.length - 3} more` : ''}`);
+  if (all.length > MAX) notes.push(`Only the first ${MAX} questions are checked.`);
+  $('unread').textContent = notes.join(' ');
+  $('count').textContent = state.problems.length || '';
+  gapsView();
+  sheetView();
+  pupilView();
+}
+
+const nothing = () => el('p', { className: 'sub', textContent: state.problems.length
+  ? 'Alibi checks decimal comparisons and subtraction. None of these questions are either.'
+  : 'Add questions on the left to see the results.' });
+
+const printed = (p) => (p.type === 'compare'
+  ? [p.a, el('span', { className: 'ring' }), p.b]
+  : [`${p.a} − ${p.b} =`, el('span', { className: 'blank' })]);
+const question = (p) => el('span', { className: 'q', textContent: write(p).replace(' - ', ' − ') });
+
+function gapsView() {
+  const box = $('gaps');
+  if (!state.rows.length) return box.replaceChildren(nothing());
+  const gaps = state.rows.filter((r) => r.status === 'blind' || r.status === 'untested');
+  const caught = state.rows.filter((r) => r.status === 'seen');
+  const n = gaps.length;
+  const items = gaps.map((r) => {
+    const catches = state.extra.filter((q) => answer(r.method, q)?.right === false);
+    const q = catches[0];
+    return el('li', {},
+      el('div', {}, el('h3', { textContent: r.method.name }), el('p', { className: 'belief', textContent: r.method.says })),
+      el('span', { className: `pill${r.status === 'untested' ? ' never' : ''}`,
+        textContent: r.status === 'untested' ? 'Never tested' : `Would score ${r.right}/${r.asked}` }),
+      q ? el('p', { className: 'fix' }, 'Add ', question(q), `. A pupil thinking this way writes `,
+        el('b', { textContent: answer(r.method, q).given }), ' instead of ', el('b', { textContent: truth(q) }), '.') : null);
+  });
+  const make = el('button', { type: 'button', className: 'btn primary', textContent: 'See the improved worksheet' });
+  make.onclick = () => show('sheet');
+  box.replaceChildren(
+    el('p', { className: 'summary', textContent: n
+      ? `This worksheet would miss ${plural(n, 'mistake')}. ${plural(state.extra.length, 'extra question')} fix${state.extra.length === 1 ? 'es' : ''} that.`
+      : 'This worksheet catches every mistake Alibi checks for.' }),
+    el('p', { className: 'sub', textContent: n
+      ? 'Mark the extra questions on their own. One wrong answer there is easy to lose in a total score.'
+      : 'Nothing to add.' }),
+    n ? el('ul', { className: 'gap-list' }, ...items) : null,
+    caught.length ? el('p', { className: 'ok', textContent: `Already caught by your questions: ${caught.map((r) => r.method.name.toLowerCase()).join(', ')}.` }) : null,
+    n ? el('div', { className: 'actions' }, make) : null,
+    grid());
+  for (const node of [...box.childNodes]) if (node.nodeType === 3) node.remove(); // replaceChildren writes null as text
+}
+
+function grid() {
+  const head = el('tr', {}, el('th', { textContent: 'Way of thinking' }), ...state.problems.map((p) => el('th', { textContent: write(p) })));
+  const body = state.rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: r.method.name }),
+    ...r.cells.map((c) => (c ? el('td', { className: c.right ? 'good' : 'bad', textContent: c.given, title: c.right ? 'Right answer' : 'Wrong answer' })
+      : el('td', { textContent: '·' })))));
+  return el('details', {}, el('summary', { textContent: 'What each kind of pupil would write, question by question' }),
+    el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body))));
+}
+
+// ---------- the worksheet to print ----------
+function paper() {
+  const title = $('title').value.trim() || 'Worksheet';
+  const list = (ps, start = 1) => el('ol', { start }, ...ps.map((p) => el('li', {}, ...printed(p))));
+  const extra = state.includeExtra ? state.extra : [];
+  return el('div', { className: 'paper' },
+    el('h3', { textContent: title }),
+    el('p', { className: 'who', textContent: 'Name ______________________    Date ______________' }),
+    list(state.problems),
+    extra.length ? el('h4', { textContent: 'Check questions' }) : null,
+    extra.length ? list(extra, state.problems.length + 1) : null);
+}
+
+function answerKey() {
+  const rows = [...state.problems, ...(state.includeExtra ? state.extra : [])].map((p, i) => {
+    const wrong = new Map();
+    for (const r of state.rows) {
+      const a = answer(r.method, p);
+      if (a && !a.right) wrong.set(a.given, [...(wrong.get(a.given) ?? []), r.method.name.toLowerCase()]);
+    }
+    return el('tr', {}, el('td', { textContent: i + 1 }), el('td', { textContent: write(p) }), el('td', {}, el('b', { textContent: truth(p) })),
+      el('td', { textContent: [...wrong].map(([given, names]) => `${given}: ${names.join(' or ')}`).join('; ') }));
+  });
+  return el('div', { className: 'paper teacher key' },
+    el('h3', { textContent: `Answer key: ${$('title').value.trim() || 'Worksheet'}` }),
+    el('p', { className: 'who', textContent: 'The last column is a lead to follow up, not a diagnosis. Ask the pupil to explain.' }),
+    el('table', {}, el('thead', {}, el('tr', {}, ...['#', 'Question', 'Answer', 'If they write this, they may be thinking'].map((t) => el('th', { textContent: t })))),
+      el('tbody', {}, ...rows)));
+}
+
+function print(key) {
+  $('print').replaceChildren(paper(), ...(key ? [answerKey()] : []));
+  window.print();
+}
+
+function sheetView() {
+  const box = $('sheet');
+  if (!state.rows.length) return box.replaceChildren(nothing());
+  const check = el('input', { type: 'checkbox', checked: state.includeExtra, disabled: !state.extra.length });
+  check.onchange = () => { state.includeExtra = check.checked; sheetView(); };
+  const one = el('button', { type: 'button', className: 'btn primary', textContent: 'Print worksheet and answer key' });
+  const two = el('button', { type: 'button', className: 'btn', textContent: 'Print worksheet only' });
+  one.onclick = () => print(true);
+  two.onclick = () => print(false);
+  box.replaceChildren(
+    el('p', { className: 'summary', textContent: 'Ready to hand out' }),
+    el('p', { className: 'sub', textContent: state.extra.length
+      ? `Your ${plural(state.problems.length, 'question')}, plus ${plural(state.extra.length, 'check question')}. To save a PDF, choose "Save as PDF" in the print window.`
+      : 'Your questions as a clean sheet. To save a PDF, choose "Save as PDF" in the print window.' }),
+    el('label', { className: 'option' }, check, 'Include the check questions'),
+    el('div', { className: 'actions' }, one, two),
+    paper());
+}
+
+// ---------- one pupil's answers ----------
+function pupilView() {
+  const box = $('pupil');
+  if (!state.rows.length) return box.replaceChildren(nothing());
+  const all = [...state.problems, ...state.extra];
+  const result = el('div', { className: 'reading', ariaLive: 'polite' });
+  const read = () => {
+    const { marked, wrong, matches } = diagnose(all, state.answers);
+    const top = matches.filter((m) => m.explains - m.against === matches[0].explains - matches[0].against).slice(0, 3);
+    let title = 'Enter what the pupil wrote';
+    let lines = ['Fill in at least the ones they got wrong. Right answers help rule things out.'];
+    if (marked && !wrong) [title, lines] = ['No wrong answers so far', [`${plural(marked, 'answer')} entered.`]];
+    else if (top.length) {
+      title = top.length === 1 ? `Looks like: ${top[0].method.name.toLowerCase()}` : 'Could be one of these';
+      lines = top.map((m) => `${top.length > 1 ? `${m.method.name}. ` : ''}${m.method.says} Explains ${m.explains} of ${plural(wrong, 'wrong answer')}.`);
+      lines.push('Ask them to talk through one of these questions to be sure.');
+    } else if (wrong) [title, lines] = [`${plural(wrong, 'wrong answer')}, no clear pattern`, ['These do not match a method Alibi knows. It may be slips, or something else: ask the pupil.']];
+    result.replaceChildren(el('h3', { textContent: title }), ...lines.map((t) => el('p', { textContent: t })));
+  };
+  const items = all.map((p, i) => {
+    const label = `${i + 1}. ${write(p)}`;
+    if (p.type === 'compare') {
+      const buttons = ['<', '=', '>'].map((sign) => {
+        const b = el('button', { type: 'button', textContent: sign, ariaPressed: String(state.answers[i] === sign) });
+        b.onclick = () => {
+          state.answers[i] = state.answers[i] === sign ? '' : sign;
+          for (const other of buttons) other.ariaPressed = String(other.textContent === state.answers[i]);
+          read();
+        };
+        return b;
+      });
+      return el('li', {}, el('span', { textContent: label }), el('span', { className: 'choose', role: 'group', ariaLabel: `Pupil's answer to ${label}` }, ...buttons));
+    }
+    const input = el('input', { type: 'text', inputMode: 'decimal', value: state.answers[i] ?? '', ariaLabel: `Pupil's answer to ${label}` });
+    input.oninput = () => { state.answers[i] = input.value; read(); };
+    return el('li', {}, el('span', { textContent: label }), input);
+  });
+  const clear = el('button', { type: 'button', className: 'btn', textContent: 'Clear for the next pupil' });
+  clear.onclick = () => { state.answers = []; pupilView(); };
+  read();
+  box.replaceChildren(
+    el('p', { className: 'summary', textContent: 'What might this pupil be doing?' }),
+    result, el('ul', { className: 'answers' }, ...items), el('div', { className: 'actions' }, clear));
+}
+
+// ---------- tabs ----------
+function show(name) {
+  state.tab = name;
+  for (const id of ['gaps', 'sheet', 'pupil']) {
+    $(id).hidden = id !== name;
+    $(`t-${id}`).ariaSelected = String(id === name);
+  }
+}
+for (const id of ['gaps', 'sheet', 'pupil']) $(`t-${id}`).onclick = () => show(id);
+$('title').oninput = sheetView;
+addEventListener('beforeprint', () => { if (!$('print').firstChild && state.rows.length) $('print').replaceChildren(paper()); });
+addEventListener('afterprint', () => $('print').replaceChildren());

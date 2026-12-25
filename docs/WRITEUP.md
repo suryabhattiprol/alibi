@@ -21,15 +21,15 @@ We wanted to know, for any sheet a teacher already has: what could a pupil get w
 
 ## The solution
 
-Paste the questions. Alibi runs ten wrong methods over them and lays the results out as a line-up: one row per method,
-one column per question. Methods that slip through are stamped "Got away". Press **Expose it** and Alibi finds the fewest
-questions that catch them. For the sample decimals quiz, five methods get through and two added questions catch all five:
-0.3 against 0.30, and 0.3 against 0.25. They are a short check to mark on its own: mixed into the total score, one miss
-still looks like 95%.
+A teacher uploads the worksheet they already have (PDF or Word) or types it in. Alibi reads the questions, runs ten wrong
+methods over them, and says in plain words which mistakes the sheet would miss and which extra question catches each one.
+It then prints the worksheet with those questions and an answer key that notes what a particular wrong answer may mean.
+When the work comes back, the teacher can type in one pupil's answers and see which wrong method explains them.
 
 ## How we built it
 
-Plain JavaScript, no server and no AI model. Each wrong method is a small function on digit strings, so 0.30 keeps its zero.
+Plain JavaScript, no server and no AI model. PDF text is read with PDF.js, Word files are unzipped in the browser, and
+questions are rebuilt from their position on the page. Each wrong method is a small function on digit strings, so 0.30 keeps its zero.
 The search tries one question, then two, and so on, so its answer is the minimum within its pool. Tests check the search
 against brute force on random sheets, and four of the five subtraction methods matched a separate Python version on 3,000 random whole-number sums.
 
