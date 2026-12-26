@@ -6,54 +6,49 @@
 <title>Alibi: check a maths worksheet before you hand it out</title>
 <meta name="description" content="Upload a worksheet and see which pupil mistakes it would miss.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Alibi<span aria-hidden="true">?</span></a>
-  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>Your files never leave this computer</p>
+  <a class="brand" href="./">Alibi</a>
+  <p>Your files never leave this computer</p>
 </header>
 
 <main id="home" class="home">
   <section class="intro">
-    <h1>Full marks can still be <em>wrong</em></h1>
-    <p class="lead">Pupils can follow a broken method and still score well. Alibi checks your maths worksheet for that before you hand it out.</p>
+    <h1>Full marks can still be wrong.</h1>
+    <p class="lead">A pupil can use a broken method and still score well. Upload your maths worksheet and Alibi shows which mistakes it would miss.</p>
 
-    <label id="drop" class="drop">
-      <input id="file" type="file" accept=".pdf,.docx,.txt,.csv">
-      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v4h16v-4"/></svg></span>
-      <span><strong>Upload your worksheet</strong><small>Drop a PDF, Word or text file here</small></span>
-    </label>
-    <p id="problem" class="problem" role="alert"></p>
-
-    <div class="other">
-      <button id="typed" class="btn" type="button">Type it instead</button>
-      <span>or try</span>
-      <span id="samples" class="examples"></span>
+    <div class="start">
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept=".pdf,.docx,.txt,.csv">
+        Upload a worksheet
+      </label>
+      <button id="typed" class="link" type="button">or type the questions</button>
     </div>
+    <p class="formats">PDF, Word or text. You can also drop a file anywhere on this page.</p>
+    <p id="problem" class="problem" role="alert"></p>
+    <p class="other">No worksheet handy? Try the <span id="samples" class="examples"></span>.</p>
   </section>
 
-  <figure class="exhibit">
-    <div class="quiz">
-      <p class="quiz-title">Decimals quiz</p>
-      <ul>
-        <li><span>3.5 <b>&gt;</b> 2.8</span><i>&#10003;</i></li>
-        <li><span>7.1 <b>&lt;</b> 9.4</span><i>&#10003;</i></li>
-        <li><span>6.25 <b>&gt;</b> 4.75</span><i>&#10003;</i></li>
-        <li><span>12.4 <b>&gt;</b> 11.9</span><i>&#10003;</i></li>
-        <li class="miss"><span>4.45 <b>&gt;</b> 4.5</span><i>&#10007;</i></li>
-      </ul>
-      <p class="stamp">20/21</p>
-    </div>
-    <figcaption>This pupil thinks <mark>4.45 beats 4.5 because 45 beats 5</mark>. Only one question out of 21 notices.</figcaption>
+  <figure class="sheet-example" aria-label="A marked decimals quiz. The pupil wrote 4.45 is greater than 4.5 and still scored 20 out of 21.">
+    <p class="quiz-head"><b>Decimals quiz</b><span class="score">20/21</span></p>
+    <ul>
+      <li><span>14.</span><span>15.1 &gt; 14.9</span><svg class="tick" viewBox="0 0 34 28" aria-label="marked right"><path d="M3 16c3 2 6 5 8 9C16 15 23 8 32 3"/></svg></li>
+      <li><span>15.</span><span>0.6 &lt; 2.3</span><svg class="tick" viewBox="0 0 34 28" aria-label="marked right"><path d="M3 16c3 2 6 5 8 9C16 15 23 8 32 3"/></svg></li>
+      <li><span>16.</span><span>6.8 &lt; 7.0</span><svg class="tick" viewBox="0 0 34 28" aria-label="marked right"><path d="M3 16c3 2 6 5 8 9C16 15 23 8 32 3"/></svg></li>
+      <li class="miss"><span>17.</span><span><span class="circled">4.45 &gt; 4.5<svg viewBox="0 0 160 56" preserveAspectRatio="none" aria-hidden="true"><path d="M104 7C62 1 8 8 7 29s52 25 92 21 58-16 52-29S112 4 76 9"/></svg></span></span></li>
+      <li><span>18.</span><span>11.25 &gt; 9.75</span><svg class="tick" viewBox="0 0 34 28" aria-label="marked right"><path d="M3 16c3 2 6 5 8 9C16 15 23 8 32 3"/></svg></li>
+    </ul>
+    <p class="note">thinks 4.45 beats 4.5 because 45 beats 5. Only question 17 shows it.</p>
   </figure>
 
   <ol class="steps">
-    <li><b>Upload</b><span>Alibi reads the questions on your sheet.</span></li>
-    <li><b>See what slips through</b><span>The mistakes your questions would not catch.</span></li>
-    <li><b>Print the fix</b><span>Extra questions and an answer key.</span></li>
+    <li><b>Upload the sheet</b> Alibi reads the questions on it.</li>
+    <li><b>See what gets past it</b> The wrong methods your questions don&rsquo;t catch.</li>
+    <li><b>Print a better one</b> With check questions and an answer key.</li>
   </ol>
-  <p class="scope">Works with decimal comparison and subtraction.</p>
+  <p class="scope">For decimal comparison and subtraction.</p>
 </main>
 
 <main id="work" class="work" hidden>
@@ -86,6 +81,6 @@
 </main>
 
 <div id="print"></div>
-<script type="module" src="src/app.js?v=3"></script>
+<script type="module" src="src/app.js?v=6"></script>
 </body>
 </html>

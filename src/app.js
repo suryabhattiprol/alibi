@@ -52,6 +52,8 @@ $('again').onclick = () => { $('work').hidden = true; $('home').hidden = false; 
 for (const name of Object.keys(SAMPLES)) {
   const b = el('button', { type: 'button', className: 'link', textContent: name });
   b.onclick = () => open(name, SAMPLES[name].join('\n'));
+  if ($('samples').childElementCount) $('samples').append(', ');
+  b.textContent = name.toLowerCase();
   $('samples').append(b);
 }
 $('input').oninput = () => { state.answers = []; update(); };
