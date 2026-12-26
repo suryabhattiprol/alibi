@@ -18,7 +18,7 @@ h3 { font-size: 18px; font-weight: 750; }
 p { margin: 0; }
 svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 28px; background: var(--yellow); border-bottom: var(--edge); }
-.brand { font-size: 28px; font-weight: 800; color: var(--ink); text-decoration: none; }
+.brand { white-space: nowrap; font-size: 28px; font-weight: 800; color: var(--ink); text-decoration: none; }
 .brand span { display: inline-block; color: var(--red); transform: rotate(12deg); margin-left: 1px; }
 .top p { display: flex; align-items: center; gap: 7px; font-weight: 650; font-size: 13.5px; }
 .top svg { width: 16px; height: 16px; }
