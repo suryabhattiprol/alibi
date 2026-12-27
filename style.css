@@ -53,18 +53,19 @@ dd { margin: 0; color: var(--soft); font-size: 14.5px; }
 
 /* idle background: faint pencil marks drifting in the margins */
 .doodles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.doodles span { position: absolute; font: 600 44px var(--pen); color: #8b94a7; opacity: .2; animation: drift 14s ease-in-out infinite alternate; }
-.doodles span:nth-child(1) { left: 3%; top: 16%; }
-.doodles span:nth-child(2) { left: 5%; top: 52%; animation-duration: 11s; animation-delay: -4s; font-size: 60px; }
-.doodles span:nth-child(3) { left: 4%; top: 84%; animation-duration: 17s; animation-delay: -9s; }
-.doodles span:nth-child(4) { right: 4%; top: 14%; animation-duration: 13s; animation-delay: -2s; color: var(--red); }
-.doodles span:nth-child(5) { right: 3%; top: 48%; animation-duration: 16s; animation-delay: -7s; }
-.doodles span:nth-child(6) { right: 6%; top: 82%; animation-duration: 12s; animation-delay: -5s; font-size: 56px; }
-.doodles span:nth-child(7) { left: 46%; top: 91%; animation-duration: 18s; animation-delay: -11s; }
-.doodles span:nth-child(8) { left: 52%; top: 11%; animation-duration: 15s; animation-delay: -6s; }
-@keyframes drift { from { transform: translate(0, -10px) rotate(-8deg); } to { transform: translate(14px, 14px) rotate(9deg); } }
-.sheet-example { animation: breathe 7s ease-in-out infinite alternate; }
-@keyframes breathe { from { translate: 0 -3px; } to { translate: 0 4px; } }
+.doodles span { position: absolute; left: 0; top: 0; font: 600 44px var(--pen); color: #7d879c; opacity: .28; animation: rise linear infinite; }
+.doodles span:nth-child(4), .doodles span:nth-child(6) { color: var(--red); }
+.doodles span:nth-child(1) { left: 3%; font-size: 44px; animation-duration: 20s; animation-delay: -0s; }
+.doodles span:nth-child(2) { left: 91%; font-size: 56px; animation-duration: 24s; animation-delay: -7s; }
+.doodles span:nth-child(3) { left: 8%; font-size: 60px; animation-duration: 19s; animation-delay: -13s; }
+.doodles span:nth-child(4) { left: 95%; font-size: 40px; animation-duration: 27s; animation-delay: -19s; }
+.doodles span:nth-child(5) { left: 47%; font-size: 44px; animation-duration: 23s; animation-delay: -4s; }
+.doodles span:nth-child(6) { left: 86%; font-size: 52px; animation-duration: 21s; animation-delay: -15s; }
+.doodles span:nth-child(7) { left: 15%; font-size: 40px; animation-duration: 26s; animation-delay: -21s; }
+.doodles span:nth-child(8) { left: 72%; font-size: 48px; animation-duration: 29s; animation-delay: -10s; }
+@keyframes rise { from { transform: translate(0, 105vh) rotate(-25deg); } 50% { transform: translate(28px, 48vh) rotate(8deg); } to { transform: translate(-6px, -12vh) rotate(28deg); } }
+.sheet-example { animation: breathe 4s ease-in-out infinite alternate; }
+@keyframes breathe { from { translate: 0 -7px; } to { translate: 0 8px; } }
 
 .sheet-example { margin: 0; border: 1px solid var(--line); border-bottom-width: 3px; padding: 18px 26px 16px; transform: rotate(.8deg); }
 .quiz-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
@@ -201,10 +202,11 @@ body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 18px; widt
   .top nav { order: 3; width: 100%; margin: 0; }
   .nav { padding: 6px 10px; font-size: 14px; }
   .examples { grid-template-columns: 1fr; }
-  .doodles { display: none; }
+  .doodles span { opacity: .16; }
   body::before { left: 7px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; }
+  .doodles { display: none; } }
 @media print {
   body { font-family: system-ui, sans-serif; background: #fff; }
   body::before { display: none; }
