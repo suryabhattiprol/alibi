@@ -106,6 +106,52 @@ td.bad { background: var(--red-wash); color: var(--red); font-weight: 700; }
 .choose button:hover { border-color: var(--line); }
 .choose button[aria-pressed="true"] { border-color: var(--red); color: var(--red); }
 .reading { border-left: 4px solid var(--red); padding: 4px 0 4px 16px; margin-top: 18px; }
+/* background: a faint page from a maths exercise book, with its red margin */
+body { min-height: 100vh; background: linear-gradient(#e4e9f0 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, #e4e9f0 1px, transparent 1px) 0 0 / 26px 26px, #fff; }
+body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 18px; width: 1.5px; background: rgb(196 32 26 / .38); pointer-events: none; }
+.sheet-example, .paper, textarea { background-color: #fff; }
+
+/* hover: everything answers like pen and paper */
+.drop, .btn { transition: transform .18s, box-shadow .18s, background-color .18s, color .18s; }
+.drop:hover, .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 0 var(--red); }
+.drop:active, .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--red); }
+.link { background: linear-gradient(var(--mark), var(--mark)) left / 0% 100% no-repeat; transition: background-size .22s ease-out; }
+.link:hover, .link:focus-visible { color: var(--ink); background-size: 100% 100%; }
+.brand { position: relative; }
+.brand::after, .steps b::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .22s ease-out; }
+.brand:hover::after, .steps li:hover b::after { transform: scaleX(1); }
+.steps b { position: relative; width: fit-content; }
+.sheet-example { transition: transform .25s, box-shadow .25s; }
+.sheet-example:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 14px 28px -18px rgb(0 0 0 / .4); }
+.sheet-example li { transition: background-color .15s; }
+.sheet-example li:hover { background: #f6f7f9; }
+.sheet-example li.miss:hover { background: var(--red-wash); }
+.score { display: inline-block; transition: transform .2s; }
+.sheet-example:hover .score { transform: rotate(3deg) scale(1.12); }
+.tabs button { transition: color .15s, border-color .2s; }
+.tabs button:hover { color: var(--ink); border-bottom-color: var(--line); }
+.tabs button[aria-selected="true"]:hover { border-bottom-color: var(--red); }
+.gap-list > li { transition: background-color .18s, padding .18s; }
+.gap-list > li:hover { background: #fffdf0; padding-left: 10px; padding-right: 10px; }
+.answers li { transition: background-color .15s; }
+.answers li:hover { background: #fffbe0; }
+.choose button { transition: transform .15s, border-color .15s, color .15s; }
+.choose button:hover { transform: scale(1.12); }
+
+/* the red pen marks the example sheet once on load, and again when you hover it */
+.sheet-example path { stroke-dasharray: 1 1; animation: pen .45s ease-out both; }
+.sheet-example li:nth-child(1) path { animation-delay: .25s; }
+.sheet-example li:nth-child(2) path { animation-delay: .5s; }
+.sheet-example li:nth-child(3) path { animation-delay: .75s; }
+.sheet-example li:nth-child(5) path { animation-delay: 1s; }
+.sheet-example .circled path { animation: pen .8s ease-in-out 1.35s both; }
+.note { animation: appear .5s 2s both; }
+.sheet-example:hover .circled path { animation: pen-again .7s ease-in-out both; }
+[role="tabpanel"] { animation: appear .22s ease-out; }
+@keyframes pen { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pen-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #print { display: none; }
 @media (max-width: 860px) {
@@ -117,10 +163,12 @@ td.bad { background: var(--red-wash); color: var(--red); font-weight: 700; }
   .work { padding-left: 16px; padding-right: 16px; }
   .top { margin: 0 16px; }
   .top p { font-size: 12px; text-align: right; }
+  body::before { left: 7px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print {
-  body { font-family: system-ui, sans-serif; }
+  body { font-family: system-ui, sans-serif; background: #fff; }
+  body::before { display: none; }
   body > :not(#print) { display: none !important; }
   #print { display: block; }
   #print .paper { border: 0; padding: 0; margin: 0; }
