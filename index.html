@@ -6,15 +6,37 @@
 <title>Alibi: check a maths worksheet before you hand it out</title>
 <meta name="description" content="Upload a worksheet and see which pupil mistakes it would miss.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Alibi</a>
-  <p>Your files never leave this computer</p>
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5"/><path d="M8 17c3 2 4 4 6 7 3-7 6-11 11-15"/></svg>
+      Alibi
+    </a>
+    <nav aria-label="Site">
+      <button id="nav-examples" type="button" class="nav">Examples</button>
+      <button type="button" class="nav" data-open="checks">What it checks</button>
+      <button type="button" class="nav" data-open="privacy">Privacy</button>
+    </nav>
+    <button id="nav-upload" type="button" class="btn primary">Upload worksheet</button>
+  </div>
 </header>
 
+<dialog id="checks" aria-labelledby="checks-h">
+  <h2 id="checks-h" tabindex="-1" autofocus>The mistakes Alibi looks for</h2>
+  <dl id="method-list"></dl>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Your files stay with you</h2>
+  <p>Your worksheet is read inside this browser. It is never sent to a server, and nothing about your pupils is stored.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
 <main id="home" class="home">
+  <div class="doodles" aria-hidden="true"><span>0.45</span><span>&gt;</span><span>&minus;</span><span>&#10003;</span><span>4.5</span><span>=</span><span>52&minus;27</span><span>&lt;</span></div>
   <section class="intro">
     <h1>Full marks can still be wrong.</h1>
     <p class="lead">A pupil can use a broken method and still score well. Upload your maths worksheet and Alibi shows which mistakes it would miss.</p>
@@ -28,7 +50,10 @@
     </div>
     <p class="formats">PDF, Word or text. You can also drop a file anywhere on this page.</p>
     <p id="problem" class="problem" role="alert"></p>
-    <p class="other">No worksheet handy? Try the <span id="samples" class="examples"></span>.</p>
+    <div class="try">
+      <h2>No worksheet handy? Open an example</h2>
+      <div id="samples" class="examples"></div>
+    </div>
   </section>
 
   <figure class="sheet-example" aria-label="A marked decimals quiz. The pupil wrote 4.45 is greater than 4.5 and still scored 20 out of 21.">
@@ -81,6 +106,6 @@
 </main>
 
 <div id="print"></div>
-<script type="module" src="src/app.js?v=7"></script>
+<script type="module" src="src/app.js?v=8"></script>
 </body>
 </html>

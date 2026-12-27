@@ -1,4 +1,4 @@
-import { parse, grade, expose, answer, truth, write, diagnose } from './engine.js';
+import { parse, grade, expose, answer, truth, write, diagnose, METHODS } from './engine.js';
 import { readWorksheet } from './extract.js';
 import { SAMPLES } from './samples.js';
 
@@ -26,6 +26,7 @@ function open(title, text) {
 
 async function take(file) {
   if (!file) return;
+  if ($('home').hidden) $('again').click(); // so any error is visible
   $('problem').textContent = '';
   try {
     if (file.size > 15e6) throw new Error('That file is over 15 MB. Save just the worksheet pages and try again.');
@@ -50,12 +51,25 @@ for (const type of ['dragover', 'dragleave', 'drop']) {
 $('typed').onclick = () => { open('My worksheet', ''); $('input').focus(); };
 $('again').onclick = () => { $('work').hidden = true; $('home').hidden = false; scrollTo(0, 0); };
 for (const name of Object.keys(SAMPLES)) {
-  const b = el('button', { type: 'button', className: 'link', textContent: name });
+  const about = `${SAMPLES[name].length} questions, ${parse(SAMPLES[name].join('\n')).problems[0].type === 'compare' ? 'comparing decimals' : 'column subtraction'}`;
+  const b = el('button', { type: 'button', className: 'example' }, el('b', { textContent: name }), el('span', { textContent: about }));
   b.onclick = () => open(name, SAMPLES[name].join('\n'));
-  if ($('samples').childElementCount) $('samples').append(', ');
-  b.textContent = name.toLowerCase();
   $('samples').append(b);
 }
+
+// ---------- header ----------
+$('nav-upload').onclick = () => $('file').click();
+$('nav-examples').onclick = () => {
+  $('again').click();
+  const box = $('samples');
+  box.scrollIntoView({ block: 'nearest' });
+  box.classList.remove('flash');
+  void box.offsetWidth; // restart the animation
+  box.classList.add('flash');
+  box.firstElementChild.focus({ preventScroll: true });
+};
+for (const m of METHODS) $('method-list').append(el('dt', { textContent: m.name }), el('dd', { textContent: m.says }));
+for (const b of document.querySelectorAll('[data-open]')) b.onclick = () => $(b.dataset.open).showModal();
 $('input').oninput = () => { state.answers = []; update(); };
 
 // ---------- analysis ----------
