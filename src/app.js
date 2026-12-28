@@ -110,20 +110,16 @@ function gapsView() {
       el('div', {}, el('h3', { textContent: r.method.name }), el('p', { className: 'belief', textContent: r.method.says })),
       el('span', { className: `pill${r.status === 'untested' ? ' never' : ''}`,
         textContent: r.status === 'untested' ? 'Never tested' : `Would score ${r.right}/${r.asked}` }),
-      q ? el('p', { className: 'fix' }, 'Add ', question(q), `. A pupil thinking this way writes `,
-        el('b', { textContent: answer(r.method, q).given }), ' instead of ', el('b', { textContent: truth(q) }), '.') : null);
+      q ? el('p', { className: 'fix' }, 'Add ', question(q)) : null);
   });
-  const make = el('button', { type: 'button', className: 'btn primary', textContent: 'See the improved worksheet' });
+  const make = el('button', { type: 'button', className: 'btn primary', textContent: 'Improved worksheet' });
   make.onclick = () => show('sheet');
   box.replaceChildren(
     el('p', { className: 'summary', textContent: n
-      ? `This worksheet would miss ${plural(n, 'mistake')}. ${plural(state.extra.length, 'extra question')} fix${state.extra.length === 1 ? 'es' : ''} that.`
-      : 'This worksheet catches every mistake Alibi checks for.' }),
-    el('p', { className: 'sub', textContent: n
-      ? 'Mark the extra questions on their own. One wrong answer there is easy to lose in a total score.'
-      : 'Nothing to add.' }),
+      ? `Misses ${plural(n, 'mistake')}. ${plural(state.extra.length, 'extra question')} fix${state.extra.length === 1 ? 'es' : ''} that.`
+      : 'Catches every mistake Alibi checks.' }),
     n ? el('ul', { className: 'gap-list' }, ...items) : null,
-    caught.length ? el('p', { className: 'ok', textContent: `Already caught by your questions: ${caught.map((r) => r.method.name.toLowerCase()).join(', ')}.` }) : null,
+    caught.length ? el('p', { className: 'ok', textContent: `Already caught: ${caught.map((r) => r.method.name.toLowerCase()).join(', ')}.` }) : null,
     n ? el('div', { className: 'actions' }, make) : null,
     grid());
   for (const node of [...box.childNodes]) if (node.nodeType === 3) node.remove(); // replaceChildren writes null as text
@@ -134,7 +130,7 @@ function grid() {
   const body = state.rows.map((r) => el('tr', {}, el('th', { scope: 'row', textContent: r.method.name }),
     ...r.cells.map((c) => (c ? el('td', { className: c.right ? 'good' : 'bad', textContent: c.given, title: c.right ? 'Right answer' : 'Wrong answer' })
       : el('td', { textContent: '·' })))));
-  return el('details', {}, el('summary', { textContent: 'What each kind of pupil would write, question by question' }),
+  return el('details', {}, el('summary', { textContent: 'Question by question' }),
     el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body))));
 }
 
@@ -178,15 +174,11 @@ function sheetView() {
   if (!state.rows.length) return box.replaceChildren(nothing());
   const check = el('input', { type: 'checkbox', checked: state.includeExtra, disabled: !state.extra.length });
   check.onchange = () => { state.includeExtra = check.checked; sheetView(); };
-  const one = el('button', { type: 'button', className: 'btn primary', textContent: 'Print worksheet and answer key' });
-  const two = el('button', { type: 'button', className: 'btn', textContent: 'Print worksheet only' });
+  const one = el('button', { type: 'button', className: 'btn primary', textContent: 'Print with answer key' });
+  const two = el('button', { type: 'button', className: 'btn', textContent: 'Print worksheet' });
   one.onclick = () => print(true);
   two.onclick = () => print(false);
   box.replaceChildren(
-    el('p', { className: 'summary', textContent: 'Ready to hand out' }),
-    el('p', { className: 'sub', textContent: state.extra.length
-      ? `Your ${plural(state.problems.length, 'question')}, plus ${plural(state.extra.length, 'check question')}. To save a PDF, choose "Save as PDF" in the print window.`
-      : 'Your questions as a clean sheet. To save a PDF, choose "Save as PDF" in the print window.' }),
     el('label', { className: 'option' }, check, 'Include the check questions'),
     el('div', { className: 'actions' }, one, two),
     paper());
@@ -202,13 +194,13 @@ function pupilView() {
     const { marked, wrong, matches } = diagnose(all, state.answers);
     const top = matches.filter((m) => m.explains - m.against === matches[0].explains - matches[0].against).slice(0, 3);
     let title = 'Enter what the pupil wrote';
-    let lines = ['Fill in at least the ones they got wrong. Right answers help rule things out.'];
+    let lines = [];
     if (marked && !wrong) [title, lines] = ['No wrong answers so far', [`${plural(marked, 'answer')} entered.`]];
     else if (top.length) {
       title = top.length === 1 ? `Looks like: ${top[0].method.name.toLowerCase()}` : 'Could be one of these';
       lines = top.map((m) => `${top.length > 1 ? `${m.method.name}. ` : ''}${m.method.says} Explains ${m.explains} of ${plural(wrong, 'wrong answer')}.`);
-      lines.push('Ask them to talk through one of these questions to be sure.');
-    } else if (wrong) [title, lines] = [`${plural(wrong, 'wrong answer')}, no clear pattern`, ['These do not match a method Alibi knows. It may be slips, or something else: ask the pupil.']];
+      lines.push('Ask them to explain one to be sure.');
+    } else if (wrong) [title, lines] = [`${plural(wrong, 'wrong answer')}, no clear pattern`, ['Ask the pupil.']];
     result.replaceChildren(el('h3', { textContent: title }), ...lines.map((t) => el('p', { textContent: t })));
   };
   const items = all.map((p, i) => {
@@ -233,7 +225,6 @@ function pupilView() {
   clear.onclick = () => { state.answers = []; pupilView(); };
   read();
   box.replaceChildren(
-    el('p', { className: 'summary', textContent: 'What might this pupil be doing?' }),
     result, el('ul', { className: 'answers' }, ...items), el('div', { className: 'actions' }, clear));
 }
 

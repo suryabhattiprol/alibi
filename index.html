@@ -6,7 +6,7 @@
 <title>Alibi: check a maths worksheet before you hand it out</title>
 <meta name="description" content="Upload a worksheet and see which pupil mistakes it would miss.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -31,7 +31,7 @@
 </dialog>
 <dialog id="privacy" aria-labelledby="privacy-h">
   <h2 id="privacy-h">Your files stay with you</h2>
-  <p>Your worksheet is read inside this browser. It is never sent to a server, and nothing about your pupils is stored.</p>
+  <p>Your worksheet is read in this browser and never sent anywhere.</p>
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 
@@ -39,7 +39,7 @@
   <div class="doodles" aria-hidden="true"><span>0.45</span><span>&gt;</span><span>&minus;</span><span>&#10003;</span><span>4.5</span><span>=</span><span>52&minus;27</span><span>&lt;</span></div>
   <section class="intro">
     <h1>Full marks can still be wrong.</h1>
-    <p class="lead">A pupil can use a broken method and still score well. Upload your maths worksheet and Alibi shows which mistakes it would miss.</p>
+    <p class="lead">See which mistakes your maths worksheet would miss.</p>
 
     <div class="start">
       <label id="drop" class="drop">
@@ -48,10 +48,10 @@
       </label>
       <button id="typed" class="link" type="button">or type the questions</button>
     </div>
-    <p class="formats">PDF, Word or text. You can also drop a file anywhere on this page.</p>
+    <p class="formats">PDF, Word or text. Decimal comparison and subtraction.</p>
     <p id="problem" class="problem" role="alert"></p>
     <div class="try">
-      <h2>No worksheet handy? Open an example</h2>
+      <h2>Examples</h2>
       <div id="samples" class="examples"></div>
     </div>
   </section>
@@ -65,15 +65,9 @@
       <li class="miss"><span>17.</span><span><span class="circled">4.45 &gt; 4.5<svg viewBox="0 0 160 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M104 7C62 1 8 8 7 29s52 25 92 21 58-16 52-29S112 4 76 9"/></svg></span></span></li>
       <li><span>18.</span><span>11.25 &gt; 9.75</span><svg class="tick" viewBox="0 0 34 28" aria-label="marked right"><path pathLength="1" d="M3 16c3 2 6 5 8 9C16 15 23 8 32 3"/></svg></li>
     </ul>
-    <p class="note">thinks 4.45 beats 4.5 because 45 beats 5. Only question 17 shows it.</p>
+    <p class="note">thinks 45 beats 5</p>
   </figure>
 
-  <ol class="steps">
-    <li><b>Upload the sheet</b> Alibi reads the questions on it.</li>
-    <li><b>See what gets past it</b> The wrong methods your questions don&rsquo;t catch.</li>
-    <li><b>Print a better one</b> With check questions and an answer key.</li>
-  </ol>
-  <p class="scope">For decimal comparison and subtraction.</p>
 </main>
 
 <main id="work" class="work" hidden>
@@ -86,7 +80,7 @@
   <div class="columns">
     <section class="panel questions" aria-labelledby="qh">
       <h2 id="qh">Questions <span id="count" class="count"></span></h2>
-      <p class="hint">Check these match your sheet. One per line, like <b>0.45 ? 0.5</b> or <b>402 - 128</b>.</p>
+      <p class="hint">One per line: <b>0.45 ? 0.5</b> or <b>402 - 128</b></p>
       <label class="sr" for="input">Questions, one per line</label>
       <textarea id="input" spellcheck="false" placeholder="0.45 ? 0.5&#10;402 - 128"></textarea>
       <p id="unread" class="problem"></p>
@@ -106,6 +100,6 @@
 </main>
 
 <div id="print"></div>
-<script type="module" src="src/app.js?v=8"></script>
+<script type="module" src="src/app.js?v=10"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@ dl { margin: 14px 0 0; }
 dt { font-weight: 700; margin-top: 10px; }
 dd { margin: 0; color: var(--soft); font-size: 14.5px; }
 
-.home { max-width: 1120px; margin: 0 auto; padding: 32px 32px 16px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 36px 72px; align-items: center; }
+.home { max-width: 1120px; margin: 0 auto; padding: 32px 32px 64px; min-height: calc(100vh - 64px); align-content: center; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 36px 72px; align-items: center; }
 .home h1 { font-size: clamp(38px, 5vw, 62px); letter-spacing: -.02em; line-height: 1.06; }
 .lead { font-size: 18px; margin: 18px 0 26px; max-width: 46ch; }
 .start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
@@ -67,7 +67,7 @@ dd { margin: 0; color: var(--soft); font-size: 14.5px; }
 .sheet-example { animation: breathe 4s ease-in-out infinite alternate; }
 @keyframes breathe { from { translate: 0 -7px; } to { translate: 0 8px; } }
 
-.sheet-example { margin: 0; border: 1px solid var(--line); border-bottom-width: 3px; padding: 18px 26px 16px; transform: rotate(.8deg); }
+.sheet-example { align-self: center; margin: 0; border: 1px solid var(--line); border-bottom-width: 3px; padding: 18px 26px 16px; transform: rotate(.8deg); }
 .quiz-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; }
 .score { font: 700 46px/1 var(--pen); color: var(--red); transform: rotate(-7deg); border-bottom: 3px double var(--red); }
 .sheet-example ul { list-style: none; margin: 8px 0 0; padding: 0; }
