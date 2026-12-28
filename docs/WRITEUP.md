@@ -33,9 +33,23 @@ questions are rebuilt from their position on the page. Each wrong method is a sm
 The search tries one question, then two, and so on, so its answer is the minimum within its pool. Tests check the search
 against brute force on random sheets, and four of the five subtraction methods matched a separate Python version on 3,000 random whole-number sums.
 
+## How we tested and revised it
+
+We built Alibi on 28 December 2026.
+
+- **Engine.** 16 automated tests cover the wrong methods, the search for extra questions, reading lines from files and
+  explaining a pupil's answers.
+- **Files.** We uploaded one Word file and one PDF that we made ourselves, and checked the questions read against them.
+  Other layouts may not read as well, so the app shows what it read and lets the teacher correct it.
+- **Honesty of the results.** An early version treated a sheet that never needs borrowing as if a method had slipped
+  through. It is now reported separately as "Never tested".
+- **Design.** The first version read like a presentation of the idea. After feedback we rebuilt it around a teacher's
+  task: upload, check what was read, see the gaps, print. Later rounds removed text and decoration.
+- **Real material.** The audit below ran the engine over published activities, and did not find what we first expected.
+
 ## Challenges
 
-- **Not every clean score is a blind spot.** A sheet with no borrowing is not faulty, so "Never asked" is reported separately.
+- **Not every clean score is a blind spot.** A sheet with no borrowing is not faulty, so "Never tested" is reported separately.
 - **One wrong answer is not a diagnosis.** It can be a slip. Alibi tells the teacher where to look, not what a child thinks.
 
 ## Evaluation
